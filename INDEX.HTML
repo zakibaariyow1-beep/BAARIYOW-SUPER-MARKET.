@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAARIYOW SUPER MARKET</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f4f7f4;color:#222}
+header{background:#087a3e;color:white;text-align:center;padding:25px 10px}
+header h1{font-size:27px}
+header p{margin-top:8px}
+nav{background:#07552e;padding:15px;text-align:center}
+nav a{color:white;text-decoration:none;margin:10px;font-weight:bold}
+.hero{text-align:center;background:#d9f5e3;padding:45px 15px}
+.hero h2{color:#087a3e;font-size:28px}
+.hero p{margin:15px}
+button,.btn{background:#087a3e;color:white;border:0;padding:12px 18px;border-radius:7px;cursor:pointer;text-decoration:none}
+.products{padding:30px 15px;text-align:center}
+.products h2{color:#087a3e;margin-bottom:20px}
+#search{width:90%;max-width:400px;padding:13px;border:1px solid #aaa;border-radius:8px;margin-bottom:25px}
+.container{max-width:1100px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0001}
+.emoji{font-size:48px}
+.card h3{color:#087a3e;margin:10px}
+.price{font-weight:bold;margin:12px;color:#07552e}
+.card button{margin-top:10px}
+.cart{background:#e0f4e7;padding:30px 15px;text-align:center}
+.cart h2{color:#087a3e;margin-bottom:15px}
+#cart-items{max-width:500px;margin:15px auto}
+.cart-item{background:white;margin:8px;padding:12px;border-radius:7px}
+.contact{text-align:center;padding:35px 15px}
+.contact h2{color:#087a3e;margin-bottom:15px}
+footer{background:#07552e;color:white;text-align:center;padding:20px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🛒 BAARIYOW SUPER MARKET</h1>
+<p>Ku soo dhawoow suuqaaga casriga ah</p>
+</header>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#cart">Cart</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section class="hero" id="home">
+<h2>Ku soo dhawoow BAARIYOW!</h2>
+<p>Wax kasta oo aad u baahan tahay hal meel ayaad ka helaysaa.</p>
+<a href="#products" class="btn">Hadda wax iibso</a>
+</section>
+
+<section class="products" id="products">
+<h2>🛍️ Alaabtayada</h2>
+<input type="text" id="search" placeholder="Raadi alaabta..." oninput="searchProducts()">
+
+<div class="container" id="product-list">
+
+<div class="card">
+<div class="emoji">🍚</div>
+<h3>Bariis</h3>
+<p>Tayo sare leh</p>
+<p class="price">$25</p>
+<button onclick="addCart('Bariis',25)">Ku dar Cart</button>
+</div>
+
+<div class="card">
+<div class="emoji">🥛</div>
+<h3>Caano</h3>
+<p>Caano cusub</p>
+<p class="price">$3</p>
+<button onclick="addCart('Caano',3)">Ku dar Cart</button>
+</div>
+
+<div class="card">
+<div class="emoji">🧃</div>
+<h3>Casiir</h3>
+<p>Casiir macaan</p>
+<p class="price">$2</p>
+<button onclick="addCart('Casiir',2)">Ku dar Cart</button>
+</div>
+
+<div class="card">
+<div class="emoji">🍬</div>
+<h3>Macmacaan</h3>
+<p>Macmacaan kala duwan</p>
+<p class="price">$1</p>
+<button onclick="addCart('Macmacaan',1)">Ku dar Cart</button>
+</div>
+
+<div class="card">
+<div class="emoji">🛢️</div>
+<h3>Saliid</h3>
+<p>Saliid cunto</p>
+<p class="price">$8</p>
+<button onclick="addCart('Saliid',8)">Ku dar Cart</button>
+</div>
+
+<div class="card">
+<div class="emoji">🧼</div>
+<h3>Saabuun</h3>
+<p>Saabuun nadaafadeed</p>
+<p class="price">$2</p>
+<button onclick="addCart('Saabuun',2)">Ku dar Cart</button>
+</div>
+
+<div class="card">
+<div class="emoji">🍝</div>
+<h3>Baasto</h3>
+<p>Baasto tayo leh</p>
+<p class="price">$3</p>
+<button onclick="addCart('Baasto',3)">Ku dar Cart</button>
+</div>
+
+<div class="card">
+<div class="emoji">💧</div>
+<h3>Biyo</h3>
+<p>Biyo nadiif ah</p>
+<p class="price">$1</p>
+<button onclick="addCart('Biyo',1)">Ku dar Cart</button>
+</div>
+
+</div>
+</section>
+
+<section class="cart" id="cart">
+<h2>🛒 Shopping Cart</h2>
+<div id="cart-items">Cart-kaagu waa madhan yahay.</div>
+<h3 id="total">Wadarta: $0</h3>
+<br>
+<button onclick="orderWhatsApp()">Dalbo WhatsApp</button>
+</section>
+
+<section class="contact" id="contact">
+<h2>Nala Soo Xiriir</h2>
+<p>BAARIYOW SUPER MARKET</p>
+<p>Waxaan diyaar u nahay inaan ku adeegno.</p>
+</section>
+
+<footer>
+<p>© 2026 BAARIYOW SUPER MARKET</p>
+<p>All Rights Reserved</p>
+</footer>
+
+<script>
+let cart=[];
+
+function addCart(name,price){
+cart.push({name,price});
+showCart();
+}
+
+function showCart(){
+let area=document.getElementById("cart-items");
+let total=0;
+
+if(cart.length===0){
+area.innerHTML="Cart-kaagu waa madhan yahay.";
+}else{
+area.innerHTML=cart.map((item,index)=>{
+total+=item.price;
+return `<div class="cart-item">
+${item.name} - $${item.price}
+<button onclick="removeItem(${index})">Ka saar</button>
+</div>`;
+}).join("");
+}
+
+document.getElementById("total").innerText="Wadarta: $"+total;
+}
+
+function removeItem(index){
+cart.splice(index,1);
+showCart();
+}
+
+function searchProducts(){
+let input=document.getElementById("search").value.toLowerCase();
+document.querySelectorAll(".card").forEach(card=>{
+card.style.display=card.innerText.toLowerCase().includes(input)?"block":"none";
+});
+}
+
+function orderWhatsApp(){
+if(cart.length===0){
+alert("Fadlan marka hore alaab ku dar Cart-ka.");
+return;
+}
+
+let total=cart.reduce((sum,item)=>sum+item.price,0);
+let message="Salaan BAARIYOW SUPER MARKET, waxaan rabaa:\n";
+cart.forEach(item=>{
+message+=item.name+" - $"+item.price+"\n";
+});
+message+="Wadarta: $"+total;
+
+// Geli lambarka WhatsApp-ka dukaanka
+let phone="252XXXXXXXXX";
+
+window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+</script>
+
+</body>
+</html>
